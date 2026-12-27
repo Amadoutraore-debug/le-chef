@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurant Le Chef – Bouaké</title>
+<meta name="description" content="Restaurant Le Chef, restaurant libanais à Bouaké, avenue de la Fraternité. Mezzés, grillades, côte d'agneau, pizzas et cocktails. Sur place, drive ou à emporter.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8102e;--red-dark:#5e0716;--cream:#fbf5ec;--cream2:#f3e7d6;--text:#1d1d1d;--muted:#7a7a7a;--orange:#1f7a4a;--star:#f5a623;--green:#25d366;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;background:var(--cream);color:var(--text)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section[id],div[id]{scroll-margin-top:100px}
+
+/* En-tête */
+header{position:sticky;top:0;z-index:20;background:rgba(251,241,230,.92);backdrop-filter:blur(10px)}
+.head{display:flex;align-items:center;gap:18px;height:84px}
+.sq{width:48px;height:48px;border-radius:15px;background:#fff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.06);position:relative;flex-shrink:0;border:0}
+.sq svg{width:22px;height:22px}
+.badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.badge:empty,.badge.zero{display:none}
+.brand{line-height:1.15}
+.brand small{font-size:12px;display:block}
+.logo{font-family:Oswald,sans-serif;font-style:italic;color:var(--red);font-size:28px;letter-spacing:.5px;font-weight:700}
+.logo span{color:var(--orange)}
+.brand .tag{font-size:12px}
+.mainnav{display:flex;gap:26px;margin-left:24px;font-size:14px;font-weight:500}
+.mainnav a:hover{color:var(--red)}
+.search{flex:1;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:0 6px 0 16px;height:48px;box-shadow:0 4px 14px rgba(0,0,0,.05);max-width:380px;margin-left:auto}
+.search input{border:0;outline:0;font:inherit;font-size:13px;flex:1;background:none;min-width:0}
+.search select{border:0;background:var(--cream);border-radius:10px;font:inherit;font-size:12px;padding:8px;outline:0;cursor:pointer}
+.burger-btn{display:none}
+
+/* Bannière */
+.hero{margin-top:10px;border-radius:28px;background:radial-gradient(circle at 72% 45%,#c8261d,var(--red-dark) 72%);color:#fff;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1.1fr;min-height:420px}
+.hero .txt{padding:56px 0 56px 56px;align-self:center;position:relative;z-index:2}
+.hero .lt{font-size:12px;font-weight:600;letter-spacing:1px}
+.hero h1{font-family:Oswald,sans-serif;font-size:62px;line-height:1.02;margin:12px 0 16px}
+.hero p{font-size:16px;line-height:1.5;opacity:.95}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--red);color:#fff;border:0;border-radius:30px;padding:10px 10px 10px 22px;font-weight:600;font-size:15px;margin-top:24px;box-shadow:0 6px 16px rgba(0,0,0,.2);transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn i{width:28px;height:28px;background:#fff;color:var(--red);border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700}
+.btn.wa{background:var(--green)}
+.btn.wa i{color:var(--green)}
+.btn.ghost{background:#fff;color:var(--text);box-shadow:none;border:1px solid #e6dcd2}
+.hero .pic{position:relative}
+.hero .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+.hero .slide.on{opacity:1}
+.hero .slide img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.dots{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:3}
+.dots button{width:8px;height:8px;border-radius:5px;background:#fff;border:0;opacity:.85;transition:.3s;padding:0}
+.dots button.on{background:var(--red);width:22px;opacity:1}
+
+/* Catégories */
+.cats{display:flex;justify-content:space-between;gap:14px;padding:34px 0 10px;overflow-x:auto;scrollbar-width:none}
+.cat{text-align:center;font-size:14px;flex-shrink:0;cursor:pointer;background:none;border:0;color:inherit}
+.cat .c{width:96px;height:96px;border-radius:50%;background:#fff;overflow:hidden;margin:0 auto 10px;box-shadow:0 6px 16px rgba(0,0,0,.06);border:3px solid transparent;transition:.2s;padding:4px}
+.cat .c img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.cat:hover .c{transform:translateY(-3px)}
+.cat.on .c{border-color:var(--red)}
+.cat.on{color:var(--red);font-weight:600}
+
+.sec{display:flex;justify-content:space-between;align-items:center;padding:34px 0 18px}
+.sec h2{font-size:26px;font-weight:600}
+.sec a{color:var(--red);font-size:15px;font-weight:500}
+
+/* Cartes produits */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.card{background:#fff;border-radius:var(--r);padding:14px;box-shadow:0 6px 18px rgba(0,0,0,.05);position:relative;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.09)}
+.card .lbl{position:absolute;top:24px;left:24px;font-size:11px;font-weight:700;color:#fff;background:var(--red);border-radius:12px;padding:4px 10px;z-index:2}
+.card .lbl.or{background:var(--orange)}
+.heart{position:absolute;top:22px;right:22px;width:34px;height:34px;border-radius:50%;background:#fff;border:0;font-size:17px;color:#666;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.heart.on{color:var(--red)}
+.card .img{border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--cream2)}
+.card .img img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover .img img{transform:scale(1.05)}
+.card h3{font-size:17px;font-weight:600;margin-top:14px}
+.card .d{font-size:13px;color:var(--muted);line-height:1.45;margin:4px 0 8px;flex:1}
+.card .r{font-size:13px;color:var(--muted)}
+.card .r b{color:var(--star)}
+.card .p{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.card .p strong{font-size:20px;white-space:nowrap}
+.card .p strong small{font-size:12px;font-weight:600}
+.plus{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;border:0;font-size:22px;line-height:1;transition:.2s;flex-shrink:0}
+.plus:hover{transform:scale(1.1)}
+
+/* Offre */
+.offer{margin-top:44px;border-radius:28px;background:linear-gradient(90deg,#f8e6d6,#f1d3bb);padding:40px 48px;position:relative;overflow:hidden;display:flex;align-items:center;min-height:220px}
+.offer .t{position:relative;z-index:2}
+.offer small{color:var(--red);font-size:13px;font-weight:600;letter-spacing:.5px}
+.offer h4{font-size:38px;font-weight:700;margin:4px 0}
+.offer p{font-size:16px}
+.offer .ph{position:absolute;right:140px;top:0;bottom:0;width:45%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.offer .ph img{width:100%;height:100%;object-fit:cover}
+.offer .pct{position:absolute;right:36px;top:50%;transform:translateY(-50%);width:130px;height:130px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-content:center;text-align:center;line-height:1;font-weight:800;font-size:40px;box-shadow:0 10px 24px rgba(215,38,30,.35);z-index:2}
+.offer .pct span{font-size:16px;display:block;margin-top:4px}
+
+/* Nous trouver */
+.find{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;margin-top:20px}
+.info{background:#fff;border-radius:var(--r);padding:28px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.info h3{font-size:20px;margin-bottom:16px}
+.row{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #f3ebe3}
+.row:last-of-type{border:0}
+.row .ic{width:42px;height:42px;border-radius:12px;background:var(--cream);display:grid;place-items:center;font-size:19px;flex-shrink:0}
+.row b{display:block;font-size:14px}
+.row span,.row a{font-size:14px;color:var(--muted)}
+.row a:hover{color:var(--red)}
+.info .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.info .btns .btn{margin:0;font-size:14px}
+.map{border-radius:var(--r);overflow:hidden;min-height:360px;box-shadow:0 6px 18px rgba(0,0,0,.05);background:var(--cream2)}
+.map iframe{width:100%;height:100%;min-height:360px;border:0}
+
+/* Pied de page */
+footer{margin-top:70px;background:#1d1414;color:#d9cfc6;padding:50px 0 30px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:30px}
+footer h5{color:#fff;font-size:15px;margin-bottom:12px}
+footer li{list-style:none;margin:7px 0}
+footer a:hover{color:#fff}
+.copy{border-top:1px solid #3a2d2d;margin-top:30px;padding-top:20px;font-size:12px;opacity:.7}
+
+/* Tiroirs / fenêtres */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.3s;z-index:40}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:94vw;background:#fff;z-index:50;transform:translateX(100%);transition:.35s;display:flex;flex-direction:column}
+.drawer.left{right:auto;left:0;transform:translateX(-100%);width:300px}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid #eee}
+.dh h3{font-size:20px}
+.x{border:0;background:none;font-size:28px;line-height:1}
+.items{flex:1;overflow:auto;padding:8px 22px}
+.it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f2f2f2}
+.it img{width:58px;height:58px;border-radius:12px;object-fit:cover}
+.it div{flex:1;font-size:14px}
+.it small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid #ddd;background:#fff}
+.form{display:grid;gap:10px;padding-top:14px}
+.form label{font-size:12px;font-weight:600}
+.form input,.form textarea{width:100%;border:1px solid #e3d9cf;border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;margin-top:4px;outline:0}
+.form input:focus,.form textarea:focus{border-color:var(--red)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.seg button{border:1px solid #e3d9cf;background:#fff;border-radius:12px;padding:10px;font-size:13px;font-weight:500}
+.seg button.on{border-color:var(--red);background:#fdecea;color:var(--red)}
+.seg3{grid-template-columns:1fr 1fr 1fr}
+.seg3 button{padding:10px 4px;font-size:12px}
+.hint{font-size:11px;color:var(--muted)}
+.tablebar{background:var(--red);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:8px 12px}
+.trk .big{text-align:center;padding:26px 0 10px}
+.trk .big small{font-size:13px;color:var(--muted)}
+.trk .num{font-family:Oswald,sans-serif;font-size:48px;color:var(--red);letter-spacing:1px}
+.steps{display:grid;gap:0;margin:18px 0}
+.step{display:flex;gap:12px;align-items:center;padding:10px 0;color:#b7aca2;font-size:14px}
+.step i{width:30px;height:30px;border-radius:50%;background:#efe6dd;display:grid;place-items:center;font-style:normal;font-size:14px}
+.step.done{color:var(--text)}.step.done i{background:var(--red);color:#fff}
+.step.now{font-weight:600}
+.paybox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;text-align:center;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:600;margin:6px 0 4px}
+.paybox.ok{background:#e7f6ec;color:#1b7a3d}.paybox.wait{background:#fff4e0;color:#a15c00}.paybox.ko{background:#fdecea;color:var(--red)}
+.paybox .btn{width:auto;margin:0;padding:6px 12px;font-size:12px}
+.trk .msg{background:var(--cream);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5}
+.btn[disabled]{opacity:.6;pointer-events:none}
+.dfoot{padding:18px 22px;border-top:1px solid #eee;display:grid;gap:10px}
+.dfoot .tot{display:flex;justify-content:space-between;font-size:17px;font-weight:700}
+.dfoot .sub{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.dfoot .btn{width:100%;justify-content:center;margin:0}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+.side a{display:block;padding:14px 22px;border-bottom:1px solid #f3f3f3;font-weight:500}
+.side a:hover{color:var(--red)}
+.notif{padding:14px 22px;border-bottom:1px solid #f3f3f3;font-size:14px}
+.notif b{display:block}
+.notif small{color:var(--muted)}
+
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(30px);background:#222;color:#fff;padding:12px 20px;border-radius:24px;font-size:14px;transition:.3s;opacity:0;z-index:60;pointer-events:none;text-align:center;max-width:90vw}
+.toast.show{transform:translateX(-50%);opacity:1}
+.wafloat{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 8px 20px rgba(37,211,102,.45);z-index:25}
+.wafloat svg{width:30px;height:30px;fill:#fff}
+
+.bnav{display:none}
+
+@media(max-width:980px){
+  .mainnav{display:none}
+  .burger-btn{display:grid}
+  .hero{grid-template-columns:1fr}
+  .hero .txt{padding:36px 28px 40px}
+  .hero .pic{position:absolute;inset:0 0 0 35%;opacity:.95}
+  .hero h1{font-size:46px}
+  .find{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  .head{height:auto;padding:14px 0;flex-wrap:wrap;gap:12px}
+  .brand{flex:1}
+  .search{order:5;max-width:none;flex-basis:100%;margin:0}
+  .hero{min-height:270px;border-radius:22px}
+  .hero .txt{padding:24px 20px 34px}
+  .hero h1{font-size:32px}
+  .hero p{font-size:12px}
+  .hero .btn{font-size:13px;padding:7px 7px 7px 16px;margin-top:16px}
+  .hero .pic{inset:0 0 0 40%}
+  .cats{justify-content:flex-start;padding-top:22px}
+  .cat{font-size:12px}
+  .cat .c{width:62px;height:62px;padding:2px}
+  .sec h2{font-size:18px}.sec a{font-size:13px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .card{padding:10px}
+  .card .lbl{top:16px;left:16px;font-size:9px;padding:3px 7px}
+  .heart{top:14px;right:14px;width:28px;height:28px;font-size:14px}
+  .card h3{font-size:13px;margin-top:10px}
+  .card .d,.card .r{font-size:11px}
+  .card .p strong{font-size:14px}
+  .card .p strong small{font-size:10px}
+  .plus{width:30px;height:30px;font-size:18px}
+  .offer{padding:22px;min-height:160px;margin-top:28px;border-radius:20px}
+  .offer h4{font-size:22px}.offer p{font-size:12px}.offer small{font-size:10px}
+  .offer .btn{font-size:12px;padding:6px 6px 6px 14px;margin-top:12px}
+  .offer .btn i{width:20px;height:20px}
+  .offer .ph{right:60px;width:45%}
+  .offer .pct{width:72px;height:72px;font-size:22px;right:14px}
+  .offer .pct span{font-size:10px}
+  .info{padding:20px}
+  footer{padding-bottom:110px}
+  .fgrid{grid-template-columns:1fr}
+  .wafloat{display:none}
+  .bnav{display:flex;position:fixed;bottom:12px;left:12px;right:12px;background:#fff;border-radius:26px;justify-content:space-around;align-items:flex-end;padding:10px 6px;box-shadow:0 -4px 24px rgba(0,0,0,.1);z-index:30}
+  .bnav a{font-size:11px;color:#777;display:flex;flex-direction:column;align-items:center;gap:3px}
+  .bnav a svg{width:22px;height:22px}
+  .bnav a.on{color:var(--red);font-weight:600}
+  .bnav .mid{background:var(--red);color:#fff;width:66px;height:66px;border-radius:50%;margin-top:-34px;justify-content:center;box-shadow:0 6px 16px rgba(215,38,30,.4);border:4px solid var(--cream);position:relative}
+  .bnav .mid .badge{top:0;right:0}
+}
+</style>
+</head>
+<body>
+
+<div class="tablebar" id="tablebar" hidden></div>
+<header>
+  <div class="wrap head">
+    <button class="sq burger-btn" aria-label="Ouvrir le menu" onclick="openD('side')"><svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a href="#" class="brand">
+      <small>Bienvenue ! 👋</small>
+      <div class="logo">Le <span>Chef</span></div>
+      <div class="tag">Restaurant libanais · Bouaké</div>
+    </a>
+    <nav class="mainnav">
+      <a href="#">Accueil</a><a href="#menu">Menu</a><a href="#offres">Services</a><a href="#contact">Nous trouver</a>
+    </nav>
+    <label class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" placeholder="Chawarma, mezzés, pizza..." aria-label="Rechercher">
+      <select id="sort" aria-label="Trier"><option value="">Trier</option><option value="asc">Prix ↑</option><option value="desc">Prix ↓</option></select>
+    </label>
+    <button class="sq" aria-label="Suivre ma commande" title="Suivre ma commande" onclick="openTrack()"><svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2M9 14l2 2 4-4"/></svg></button>
+    <button class="sq" aria-label="Notifications" onclick="openD('notifs');document.getElementById('nb').classList.add('zero')"><svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="badge" id="nb">3</span></button>
+    <button class="sq" aria-label="Panier" onclick="openD('cart')"><svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"><path d="M6 7h12l1 14H5L6 7zM9 7a3 3 0 0 1 6 0"/></svg><span class="badge cartn zero">0</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="txt">
+      <div class="lt">RESTAURANT LIBANAIS · BOUAKÉ</div>
+      <h1>MEZZÉS.<br>GRILLADES.<br>SAVEURS DU LIBAN.</h1>
+      <p>Côte d'agneau, chawarma, pizzas et cocktails du Chef.<br>Avenue de la Fraternité, tous les jours.</p>
+      <button class="btn" onclick="document.getElementById('menu').scrollIntoView()">Voir le menu <i>→</i></button>
+    </div>
+    <div class="pic" id="slides"></div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <div class="cats" id="cats"></div>
+
+  <div class="sec" id="menu"><h2>Plats populaires</h2><a href="#" id="viewall">Voir tout →</a></div>
+  <div class="grid" id="grid"></div>
+
+  <section class="offer" id="offres">
+    <div class="t">
+      <small>NOS SERVICES</small>
+      <h4>Sur place, drive ou à emporter</h4>
+      <p>Ouvert tous les jours jusqu'à minuit (1 h 30 le dimanche)</p>
+      <button class="btn" onclick="document.getElementById('contact').scrollIntoView()">Nous trouver <i>→</i></button>
+    </div>
+    <div class="ph"><img src="" id="offerImg" alt="Pizza du restaurant"></div>
+    <div class="pct">3,8★<span>1 114 avis</span></div>
+  </section>
+
+  <div class="sec" id="contact"><h2>Nous trouver</h2><a id="itin" target="_blank" rel="noopener">Itinéraire →</a></div>
+  <section class="find">
+    <div class="info">
+      <h3>Restaurant Le Chef</h3>
+      <div class="row"><div class="ic">📍</div><div><b>Adresse</b><span>Avenue de la Fraternité, Bouaké, Côte d'Ivoire<br>(Plus Code : MXJF+4G Bouaké)</span></div></div>
+      <div class="row"><div class="ic">📞</div><div><b>Téléphone</b><a class="tel">+225 27 31 63 84 02</a></div></div>
+      <div class="row"><div class="ic">🕒</div><div><b>Horaires</b><span>Lundi : 7 h 30 – minuit<br>Mardi : 7 h – minuit<br>Mercredi à samedi : 8 h – minuit<br>Dimanche : 7 h – 1 h 30</span></div></div>
+      <div class="row"><div class="ic">🍽️</div><div><b>Services</b><span>Repas sur place, drive, à emporter</span></div></div>
+      <div class="row"><div class="ic">💰</div><div><b>Budget</b><span>5 000 à 10 000 FCFA par personne</span></div></div>
+      <div class="btns">
+        <a class="btn tel">Appeler <i>📞</i></a>
+        <a class="btn ghost maplink" target="_blank" rel="noopener">Itinéraire <i>📍</i></a>
+      </div>
+    </div>
+    <div class="map"><iframe id="mapFrame" title="Carte : Restaurant Le Chef, Bouaké" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </section>
+</main>
+
+<footer id="footer">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><div class="logo">Le <span>Chef</span></div><p style="margin-top:10px;max-width:300px">Restaurant libanais à Bouaké : mezzés, grillades, pizzas, cocktails et glaces, avenue de la Fraternité.</p></div>
+      <div><h5>Menu</h5><ul>
+        <li><a href="#menu" data-cat="mezzes">Mezzés</a></li><li><a href="#menu" data-cat="grill">Grillades</a></li>
+        <li><a href="#menu" data-cat="pizza">Pizzas</a></li><li><a href="#menu" data-cat="desserts">Glaces</a></li></ul></div>
+      <div><h5>Infos</h5><ul>
+        <li><a href="#contact">Horaires</a></li><li><a href="#contact">Sur place & drive</a></li><li><a href="#contact">Accès</a></li></ul></div>
+      <div><h5>Contact</h5><ul>
+        <li><a class="tel">📞 +225 27 31 63 84 02</a></li><li><a class="maplink" target="_blank" rel="noopener">📍 Av. de la Fraternité, Bouaké</a></li></ul></div>
+    </div>
+    <div class="copy">© 2026 Restaurant Le Chef, Bouaké. Photos d'illustration : Unsplash.</div>
+  </div>
+</footer>
+
+
+<nav class="bnav">
+  <a href="#" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Accueil</a>
+  <a href="#menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Menu</a>
+  <a href="#" class="mid" onclick="openD('cart');return false"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 7h12l1 14H5L6 7zM9 7a3 3 0 0 1 6 0"/></svg>Panier<span class="badge cartn zero">0</span></a>
+  <a href="#offres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horaires</a>
+  <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Contact</a>
+</nav>
+
+<div class="ov" id="ov" onclick="closeD()"></div>
+
+<!-- Menu latéral (mobile) -->
+<aside class="drawer left" id="side">
+  <div class="dh"><div class="logo" style="font-size:22px">Le <span>Chef</span></div><button class="x" onclick="closeD()" aria-label="Fermer">×</button></div>
+  <nav class="side" onclick="if(event.target.tagName==='A')closeD()">
+    <a href="#">🏠 Accueil</a><a href="#menu">🥙 Menu</a><a href="#offres">🍽️ Services</a><a href="#contact">📍 Nous trouver</a>
+    <a class="tel">📞 Appeler</a><a class="maplink" target="_blank" rel="noopener">🧭 Itinéraire</a>
+  </nav>
+</aside>
+
+<!-- Notifications -->
+<aside class="drawer" id="notifs">
+  <div class="dh"><h3>Notifications</h3><button class="x" onclick="closeD()" aria-label="Fermer">×</button></div>
+  <div class="notif"><b>🕒 Ouvert tous les jours</b><small>Jusqu'à minuit en semaine, 1 h 30 le dimanche.</small></div>
+  <div class="notif"><b>🚗 Sur place, drive ou à emporter</b><small>Avenue de la Fraternité, Bouaké.</small></div>
+  <div class="notif"><b>⭐ Spécialité de la maison</b><small>La côte d'agneau et le Cocktail du Chef.</small></div>
+</aside>
+
+<!-- Panier -->
+<aside class="drawer" id="cart">
+  <div class="dh"><h3>Votre panier</h3><button class="x" onclick="closeD()" aria-label="Fermer">×</button></div>
+  <div class="items">
+    <div id="items"></div>
+    <div class="form" id="orderForm">
+      <div><label>Comment souhaitez-vous être servi ?</label><div class="seg"><button class="on" data-mode="sur_place">🍽️ Sur place</button><button data-mode="emporter">🚗 À emporter / drive</button></div></div>
+      <div id="tableBox"><label>Numéro de votre table<input id="fTable" placeholder="Ex. : 5" inputmode="numeric" maxlength="10"></label><small class="hint">On vous apporte la commande directement à table.</small></div>
+      <div><label>Votre nom<input id="fName" placeholder="Ex. : Koffi Yao" autocomplete="name"></label></div>
+      <div id="phoneBox"><label>Votre téléphone<input id="fPhone" placeholder="07 00 00 00 00" inputmode="tel" autocomplete="tel"></label></div>
+      <div id="addrBox" style="display:none"><label>Adresse / quartier à Bouaké<input id="fAddr" placeholder="Ex. : Commerce, près de la pharmacie"></label></div>
+      <div><label>Remarque (facultatif)<textarea id="fNote" rows="2" placeholder="Ex. : sans oignon, sauce piquante à part"></textarea></label></div>
+      <div id="payBox"><label>Comment souhaitez-vous payer ?</label><div class="seg"><button class="on" data-pay="caisse">💵 À la caisse / à la livraison</button><button data-pay="en_ligne">📱 Payer en ligne</button></div>
+        <small class="hint" id="payHint">Vous réglez en espèces ou par mobile money au restaurant ou au livreur.</small></div>
+      <div id="emailBox" style="display:none"><label>Votre e-mail (pour le reçu)<input id="fEmail" type="email" placeholder="Ex. : koffi@gmail.com" autocomplete="email"></label></div>
+    </div>
+  </div>
+  <div class="dfoot">
+    <div class="sub"><span>Sous-total</span><span id="subtotal">0 FCFA</span></div>
+    <div class="sub" style="display:none"><span>Livraison</span><span id="deliv">0 FCFA</span></div>
+    <div class="tot"><span>Total</span><span id="total">0 FCFA</span></div>
+    <button class="btn" id="sendBtn" onclick="checkout()">Envoyer la commande <i>→</i></button>
+  </div>
+</aside>
+
+<!-- Confirmation & suivi -->
+<aside class="drawer" id="track">
+  <div class="dh"><h3>Ma commande</h3><button class="x" onclick="closeD()" aria-label="Fermer">×</button></div>
+  <div class="items trk">
+    <div id="trkBody"></div>
+    <div class="form" style="margin-top:18px">
+      <label>Suivre une autre commande<input id="trkInput" placeholder="Ex. : LC-00012" style="text-transform:uppercase"></label>
+      <button class="btn ghost" onclick="trackNum(trkInput.value)">Voir l'état <i>→</i></button>
+    </div>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script>
+/* ===== Coordonnées ===== */
+const CONTACT={
+  phone:'+2252731638402', phoneTxt:'+225 27 31 63 84 02',
+  lat:7.6803045, lng:-5.0261921, delivery:1000
+};
+document.querySelectorAll('.tel').forEach(a=>a.href='tel:'+CONTACT.phone);
+document.getElementById('mapFrame').src=`https://maps.google.com/maps?q=${CONTACT.lat},${CONTACT.lng}&z=16&output=embed`;
+document.querySelectorAll('#itin,.maplink').forEach(a=>a.href=`https://www.google.com/maps/dir/?api=1&destination=${CONTACT.lat},${CONTACT.lng}`);
+
+/* ===== Données ===== */
+const F=n=>n.toLocaleString('fr-FR').replace(/ | /g,' ')+' FCFA';
+const U=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=80`;
+const P={
+  hero1:'1766589152317-fd811dd44c65', hero2:'1786174045055-1eb50942e273', hero3:'1603360946369-dc9bb6258143',
+  all:'1743674453093-592bed88018e', mezzes:'1783455442171-16dbde079c53', grill:'1555939594-58d7cb561ad1', sandwich:'1530469912745-a215c6b256ea',
+  pizza:'1513104890138-7c749659a591', drinks:'1609951651556-5334e2706168', desserts:'1629385744299-74b9cf013f52',
+  offer:'1574071318508-1cdbab80d002'
+};
+const cats=[['all','Tout'],['mezzes','Mezzés'],['grill','Grillades'],['sandwich','Sandwichs'],['pizza','Pizzas'],['drinks','Boissons'],['desserts','Glaces']];
+/* Carte provisoire : noms et prix à valider avec le restaurant */
+const products=[
+  {id:'cote-agneau',n:"Côte d'agneau",d:'Grillée, servie avec riz ou frites et salade',p:12000,lbl:'POPULAIRE',c:'grill',img:'1766589152343-874c0e138262',pop:1},
+  {id:'plateau-mezzes',n:'Plateau de mezzés',d:'Houmous, taboulé, moutabal, falafels, pain libanais',p:9000,lbl:'À PARTAGER',or:1,c:'mezzes',img:'1786174045055-1eb50942e273',pop:1},
+  {id:'cocktail-chef',n:'Cocktail du Chef',d:'Création maison aux fruits frais',p:4000,lbl:'POPULAIRE',c:'drinks',img:'1762883469122-c15463bbce28',pop:1},
+  {id:'pizza-chef',n:'Pizza Le Chef',d:'Sauce tomate, mozzarella, viande hachée, poivrons, olives',p:8000,c:'pizza',img:'1513104890138-7c749659a591',pop:1},
+  {id:'brochettes-mixtes',n:'Brochettes mixtes',d:'Bœuf, poulet et kefta, frites et crudités',p:9000,c:'grill',img:'1603360946369-dc9bb6258143'},
+  {id:'chawarma-assiette',n:'Assiette chawarma poulet',d:'Chawarma, frites, salade et sauce à l\'ail',p:6000,c:'grill',img:'1736425040591-27a16f6de39a'},
+  {id:'houmous',n:'Houmous',d:'Purée de pois chiches au tahini et huile d\'olive',p:3000,c:'mezzes',img:'1542528180-0c79567c66de'},
+  {id:'taboule',n:'Taboulé',d:'Persil, tomate, boulgour, citron et menthe',p:3000,c:'mezzes',img:'1786174044919-c2119725afa1'},
+  {id:'chawarma-sandwich',n:'Sandwich chawarma',d:'Poulet ou viande, pain libanais, sauce à l\'ail',p:3500,c:'sandwich',img:'1760888548893-bc2f7e09e972'},
+  {id:'falafel-sandwich',n:'Sandwich falafel',d:'Falafels, crudités et sauce tahini',p:3000,c:'sandwich',img:'1719282431723-9d0f4370d4bc'},
+  {id:'pizza-margherita',n:'Pizza Margherita',d:'Sauce tomate, mozzarella, basilic',p:6000,c:'pizza',img:'1574071318508-1cdbab80d002'},
+  {id:'jus-orange',n:"Jus d'orange frais",d:'Pressé minute',p:2500,c:'drinks',img:'1600271886742-f049cd451bba'},
+  {id:'coupe-glaces',n:'Coupe de glaces',d:'3 boules au choix',p:3500,c:'desserts',img:'1629385744299-74b9cf013f52'}
+];
+
+/* ===== Bannière défilante ===== */
+const slidesEl=document.getElementById('slides'),dotsEl=document.getElementById('dots');
+['hero1','hero2','hero3'].forEach((k,i)=>{
+  slidesEl.insertAdjacentHTML('beforeend',`<div class="slide${i?'':' on'}"><img src="${U(P[k]).replace('w=900','w=1400')}" alt="Cuisine libanaise du restaurant Le Chef"></div>`);
+  const b=document.createElement('button');b.className=i?'':'on';b.setAttribute('aria-label','Image '+(i+1));b.onclick=()=>go(i);dotsEl.appendChild(b);
+});
+let cur=0;function go(i){slidesEl.children[cur].classList.remove('on');dotsEl.children[cur].classList.remove('on');cur=i;slidesEl.children[i].classList.add('on');dotsEl.children[i].classList.add('on')}
+setInterval(()=>go((cur+1)%3),4500);
+document.getElementById('offerImg').src=U(P.offer);
+
+/* ===== Catégories & produits ===== */
+const catsEl=document.getElementById('cats');let curCat='all',showAll=false,promoOnly=false;
+function setCat(k){curCat=k;promoOnly=false;catsEl.querySelectorAll('.cat').forEach(b=>b.classList.toggle('on',b.dataset.k===k));render()}
+cats.forEach(([k,l])=>{const b=document.createElement('button');b.className='cat'+(k==='all'?' on':'');b.dataset.k=k;
+  b.innerHTML=`<div class="c"><img src="${U(P[k]).replace('w=900','w=240')}" alt="${l}"></div>${l}`;
+  b.onclick=()=>setCat(k);catsEl.appendChild(b)});
+document.querySelectorAll('[data-cat]').forEach(a=>a.addEventListener('click',()=>setCat(a.dataset.cat)));
+
+const fav=new Set();
+function render(){
+  const q=document.getElementById('q').value.toLowerCase(),s=document.getElementById('sort').value;
+  let list=products.map((p,i)=>({...p,i})).filter(p=>(curCat==='all'||p.c===curCat)&&(p.n+p.d).toLowerCase().includes(q));
+  if(promoOnly)list=list.filter(p=>p.old);
+  else if(curCat==='all'&&!q&&!showAll&&!s)list=list.filter(p=>p.pop);
+  if(s==='asc')list.sort((a,b)=>a.p-b.p);if(s==='desc')list.sort((a,b)=>b.p-a.p);
+  document.querySelector('#menu h2').textContent=promoOnly?'Offres en promo':(curCat==='all'&&!showAll&&!q&&!s?'Plats populaires':(curCat==='all'?'Tout le menu':cats.find(c=>c[0]===curCat)[1]));
+  document.getElementById('grid').innerHTML=list.length?list.map(p=>`
+    <div class="card">${p.lbl?`<span class="lbl${p.or?' or':''}">${p.lbl}</span>`:''}
+      <button class="heart${fav.has(p.i)?' on':''}" onclick="toggleFav(${p.i},this)" aria-label="Favori">${fav.has(p.i)?'♥':'♡'}</button>
+      <div class="img"><img src="${U(p.img)}" alt="${p.n}" loading="lazy"></div>
+      <h3>${p.n.replace('&','&amp;')}</h3><div class="d">${p.d}</div>
+      <div class="p"><strong>${p.p.toLocaleString('fr-FR')} <small>FCFA</small></strong><button class="plus" onclick="add(${p.i})" aria-label="Ajouter au panier">+</button></div>
+    </div>`).join(''):'<p class="empty">Aucun produit trouvé.</p>';
+}
+function toggleFav(i,b){fav.has(i)?fav.delete(i):fav.add(i);b.classList.toggle('on');b.textContent=fav.has(i)?'♥':'♡';toast(fav.has(i)?'Ajouté aux favoris':'Retiré des favoris')}
+function showPromos(){promoOnly=true;curCat='all';catsEl.querySelectorAll('.cat').forEach(b=>b.classList.toggle('on',b.dataset.k==='all'));render();document.getElementById('menu').scrollIntoView()}
+document.getElementById('q').oninput=render;
+document.getElementById('sort').onchange=render;
+document.getElementById('viewall').onclick=e=>{e.preventDefault();promoOnly=false;showAll=!showAll;e.target.textContent=showAll?'Voir moins ←':'Voir tout →';render()};
+render();
+
+/* ===== Panier ===== */
+const MODES={sur_place:'Sur place',livraison:'Livraison',emporter:'À emporter'};
+const cart={};let mode='sur_place';
+function setMode(m){mode=m;document.querySelectorAll('.seg button[data-mode]').forEach(x=>x.classList.toggle('on',x.dataset.mode===m));
+  tableBox.style.display=m==='sur_place'?'':'none';addrBox.style.display=m==='livraison'?'':'none';phoneBox.style.display=m==='sur_place'?'none':'';updateCart()}
+document.querySelectorAll('.seg button[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+/* Paiement : à la caisse ou en ligne (SasPay) */
+let pay='caisse';
+function setPay(p){pay=p;document.querySelectorAll('.seg button[data-pay]').forEach(x=>x.classList.toggle('on',x.dataset.pay===p));
+  emailBox.style.display=p==='en_ligne'?'':'none';
+  payHint.textContent=p==='en_ligne'?'Wave, Orange Money, MTN, Moov ou carte bancaire, sur une page de paiement sécurisée.':'Vous réglez en espèces ou par mobile money au restaurant ou au livreur.';
+  sendBtn.firstChild.textContent=p==='en_ligne'?'Commander et payer ':'Envoyer la commande '}
+document.querySelectorAll('.seg button[data-pay]').forEach(b=>b.onclick=()=>setPay(b.dataset.pay));
+if(!(window.DORE_CONFIG||{}).paiementEnLigne&&!/[?&]test-paiement=1/.test(location.search))payBox.style.display='none';
+/* Table scannée via QR code : ?table=5 */
+const urlTable=new URLSearchParams(location.search).get('table');
+if(urlTable){fTable.value=urlTable.slice(0,10);const tb=document.getElementById('tablebar');tb.hidden=false;tb.textContent=`🍽️ Vous êtes à la table ${fTable.value} – commandez ici, on vous sert à table`;}
+function add(i,open){cart[i]=(cart[i]||0)+1;updateCart();toast(products[i].n+' ajouté au panier');if(open)openD('cart')}
+function chg(i,d){cart[i]+=d;if(cart[i]<=0)delete cart[i];updateCart()}
+function totals(){let n=0,s=0;for(const i in cart){n+=cart[i];s+=products[i].p*cart[i]}const dl=mode==='livraison'&&n?CONTACT.delivery:0;return{n,s,dl,t:s+dl}}
+function updateCart(){
+  const ks=Object.keys(cart),{n,s,dl,t}=totals();
+  document.getElementById('items').innerHTML=ks.length?ks.map(i=>{const p=products[i];
+    return `<div class="it"><img src="${U(p.img).replace('w=900','w=160')}" alt=""><div>${p.n}<br><small>${F(p.p)}</small></div>
+    <div class="qty"><button onclick="chg(${i},-1)" aria-label="Moins">−</button>${cart[i]}<button onclick="chg(${i},1)" aria-label="Plus">+</button></div></div>`}).join(''):'<p class="empty">Votre panier est vide.<br>Ajoutez un produit avec le bouton +</p>';
+  document.getElementById('orderForm').style.display=ks.length?'':'none';
+  document.querySelectorAll('.cartn').forEach(b=>{b.textContent=n;b.classList.toggle('zero',!n)});
+  document.getElementById('subtotal').textContent=F(s);
+  document.getElementById('deliv').textContent=mode==='livraison'?F(n?CONTACT.delivery:0):'Gratuit';
+  document.getElementById('total').textContent=F(t);
+}
+/* ===== Envoi au restaurant (base Supabase) ===== */
+const CFG=window.DORE_CONFIG||{};
+/* API des commandes (pas encore branchée pour Le Chef) */
+async function api(path,body){
+  const r=await fetch(CFG.apiUrl+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
+  const j=await r.json().catch(()=>null);
+  if(!r.ok)throw new Error((j&&j.error)||'Erreur réseau');
+  return j;
+}
+async function checkout(){
+  if(!Object.keys(cart).length)return toast("Ajoutez d'abord un produit");
+  const name=fName.value.trim(),phone=fPhone.value.trim(),addr=fAddr.value.trim(),note=fNote.value.trim(),table=fTable.value.trim();
+  if(mode==='sur_place'&&!table)return toast('Indiquez votre numéro de table');
+  if(!name)return toast('Indiquez votre nom');
+  if(mode!=='sur_place'&&!phone)return toast('Indiquez votre téléphone');
+  if(mode==='livraison'&&!addr)return toast('Indiquez votre adresse de livraison');
+  const email=fEmail.value.trim();
+  if(pay==='en_ligne'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return toast('Indiquez un e-mail valide pour payer en ligne');
+  if(!CFG.apiUrl){
+    /* Commande en ligne pas encore branchée : on affiche le récapitulatif et on propose d'appeler */
+    const lines=Object.keys(cart).map(i=>`${cart[i]} × ${products[i].n} – ${F(products[i].p*cart[i])}`).join('<br>');
+    trkBody.innerHTML=`<div class="big"><small>Votre commande (${MODES[mode]}${mode==='sur_place'?' · table '+table:''})</small></div>
+      <div class="msg" style="text-align:left">${lines}<br><b>Total : ${F(totals().t)}</b></div>
+      <div class="msg">La commande en ligne arrive bientôt. Pour l'instant, appelez le restaurant et lisez ce récapitulatif.</div>
+      <a class="btn" href="tel:${CONTACT.phone}" style="justify-content:center">Appeler le ${CONTACT.phoneTxt} <i>📞</i></a>`;
+    openD('track');return;
+  }
+  const btn=document.getElementById('sendBtn');btn.disabled=true;btn.firstChild.textContent='Envoi en cours… ';
+  let numero='';
+  try{
+    const res=await api('/api/orders',{mode,table,name,phone,address:addr,note,items:Object.keys(cart).map(i=>({id:products[i].id,qty:cart[i]}))});
+    numero=res.numero;
+    try{localStorage.setItem('lechef_last',numero)}catch(e){}
+    for(const k in cart)delete cart[k];fNote.value='';updateCart();
+  }catch(e){toast("Envoi impossible : "+e.message+". Réessayez ou appelez-nous.");btn.disabled=false;setPay(pay);return}
+  if(pay==='en_ligne'){
+    btn.firstChild.textContent='Ouverture du paiement… ';
+    try{await goPay(numero,email);btn.disabled=false;setPay(pay);return}
+    catch(e){toast(e.message+' Votre commande est bien reçue : vous pourrez payer à la caisse.')}
+  }
+  btn.disabled=false;setPay(pay);
+  showTrack(numero,true);
+}
+
+/* ===== Paiement en ligne SasPay (la clé reste sur le serveur Cloudflare) ===== */
+async function goPay(numero,email){
+  const j=await api('/api/pay/start',{numero,email});
+  if(j.payment_status==='paye'){showTrack(numero,true);return}
+  location.href=j.checkout_url;
+}
+async function payAgain(numero){
+  try{await goPay(numero)}catch(e){toast(e.message)}
+}
+/* Retour de la page de paiement : ?paye=LC-00012 */
+(async()=>{
+  const back=new URLSearchParams(location.search).get('paye');if(!back)return;
+  const u=new URL(location.href);u.searchParams.delete('paye');history.replaceState(null,'',u);
+  try{localStorage.setItem('lechef_last',back)}catch(e){}
+  try{const j=await api('/api/pay/check',{numero:back});toast(j.payment_status==='paye'?'✅ Paiement confirmé, merci !':'Paiement pas encore confirmé…')}catch(e){}
+  showTrack(back,true);
+})();
+
+/* ===== Suivi de commande ===== */
+const STEPS=[['nouvelle','Commande reçue','📥'],['preparation','En préparation','👨‍🍳'],['prete','Prête','✅'],['terminee','Servie / remise','🍽️']];
+let trkTimer;
+function openTrack(){let n='';try{n=localStorage.getItem('lechef_last')||''}catch(e){}
+  if(n)showTrack(n);else{trkBody.innerHTML='<p class="empty">Aucune commande récente.<br>Entrez votre numéro ci-dessous.</p>';openD('track')}}
+function trackNum(v){v=v.trim().toUpperCase();if(!v)return;if(/^\d+$/.test(v))v='LC-'+v.padStart(5,'0');showTrack(v)}
+async function showTrack(num,fresh){
+  openD('track');clearInterval(trkTimer);
+  const draw=async()=>{
+    let o;try{o=await api('/api/track/'+encodeURIComponent(num))}catch(e){trkBody.innerHTML='<p class="empty">Connexion impossible.</p>';return}
+    if(!o){trkBody.innerHTML=`<p class="empty">Commande ${num} introuvable.</p>`;clearInterval(trkTimer);return}
+    const idx=STEPS.findIndex(s=>s[0]===o.status),where=o.mode==='sur_place'?`à la table ${o.table_no}`:(o.mode==='livraison'?'en livraison':'à emporter');
+    const PAY={paye:['ok','✅ Payée en ligne'],en_attente:['wait','⏳ Paiement en ligne en attente'],echoue:['ko','❌ Paiement en ligne échoué']};
+    const pp=o.pay_method==='en_ligne'&&PAY[o.payment_status];
+    const payBox=pp?`<div class="paybox ${pp[0]}">${pp[1]}${o.payment_status!=='paye'&&o.status!=='annulee'?` <button class="btn ghost" onclick="payAgain('${o.numero}')">Payer maintenant</button>`:''}</div>`:'';
+    trkBody.innerHTML=`<div class="big"><small>${fresh?'Merci ! Votre numéro de commande':'Numéro de commande'}</small><div class="num">${o.numero}</div><small>${MODES[o.mode]} · ${where}</small></div>
+      ${payBox}${o.status==='annulee'?'<div class="msg">❌ Cette commande a été annulée. Appelez-nous pour plus d\'infos.</div>':
+      `<div class="steps">${STEPS.map((s,i)=>`<div class="step${i<=idx?' done':''}${i===idx?' now':''}"><i>${s[2]}</i>${s[1]}</div>`).join('')}</div>
+      <div class="msg">${o.mode==='sur_place'?'Restez à votre table, un serveur vous apporte votre commande.':'Gardez ce numéro : il vous sera demandé à la remise.'} Cette page se met à jour toute seule.</div>`}`;
+    if(['terminee','annulee'].includes(o.status))clearInterval(trkTimer);
+  };
+  trkBody.innerHTML='<p class="empty">Chargement…</p>';await draw();trkTimer=setInterval(draw,10000);
+}
+setMode(mode);
+updateCart();
+
+/* ===== Tiroirs ===== */
+const ov=document.getElementById('ov');
+function openD(id){closeD();document.getElementById(id).classList.add('on');ov.classList.add('on')}
+function closeD(){document.querySelectorAll('.drawer.on').forEach(d=>d.classList.remove('on'));ov.classList.remove('on');clearInterval(trkTimer)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+
+const toastEl=document.getElementById('toast');let tt;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2000)}
+</script>
+</body>
+</html>
